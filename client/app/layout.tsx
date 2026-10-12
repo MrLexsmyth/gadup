@@ -6,6 +6,7 @@ import Script from 'next/script';
 
 
 import "./globals.css";
+import VoiceShoppingAssistant from "@/components/VoiceShoppingAssistant";
 
 
 export const metadata: Metadata = {
@@ -55,7 +56,9 @@ export default function RootLayout({
           <Script src="https://js.paystack.co/v1/inline.js" strategy="afterInteractive" />
         <Toaster position="bottom-right" />
         <AuthProvider>
-          <CartProvider>{children}</CartProvider>
+          <CartProvider>{children}
+             <VoiceShoppingAssistant />
+          </CartProvider>
         </AuthProvider>
       </body>
     </html>

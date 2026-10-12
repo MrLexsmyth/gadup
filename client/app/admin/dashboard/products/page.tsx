@@ -13,7 +13,7 @@ interface Product {
   discountPercentage?: number;
   stock: number;
   category: string;
-  images?: { url: string }[]; // ✅ updated for multiple images
+  images?: { url: string }[]; //  updated for multiple images
 }
 
 export default function ProductsPage() {

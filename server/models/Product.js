@@ -96,7 +96,9 @@ discountPercentage: {
   },
   {
     timestamps: true,
-  }
+  }, { 
+  versionKey: '__v' 
+}
 );
 
 export default mongoose.model("Product", productSchema);

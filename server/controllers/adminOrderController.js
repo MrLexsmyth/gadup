@@ -14,6 +14,23 @@ export const getAllOrders = async (req, res) => {
   }
 };
 
+// GET single order by ID
+export const getOrderById = async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.id)
+      .populate("user", "name email");
+
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    res.json(order);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
 // PUT /:id/status
 export const updateOrderStatus = async (req, res) => {
   try {

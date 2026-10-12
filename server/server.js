@@ -12,6 +12,7 @@ import uploadRoutes from "./routes/uploadRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import adminOrderRoutes from "./routes/adminOrderRoutes.js";
 import verifyPaymentRoutes from "./routes/verifyPayment.js";
+import voiceAssistantRoutes from "./routes/voiceAssistantRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -37,6 +38,7 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/user", userRoutes);
 app.use("/api/admin/orders", adminOrderRoutes);
 app.use("/api/payment/verify", verifyPaymentRoutes);
+app.use("/api/voice-assistant", voiceAssistantRoutes);
 
 app.get("/", (req, res) => res.send("Server Running"));
 

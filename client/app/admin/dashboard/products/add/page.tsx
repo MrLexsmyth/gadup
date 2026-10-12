@@ -112,7 +112,7 @@ const handleSubmit = async (e: React.FormEvent) => {
       images: uploadedImages,
     });
 
-    alert("✅ Product added successfully!");
+    alert(" Product added successfully!");
     router.push("/admin/dashboard/products");
   } catch (error: unknown) {
     let message = "Something went wrong";

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
+
 // Skeletons
 const HeroSkeleton = () => (
   <div className="w-full h-[400px] bg-gray-200 animate-pulse flex items-center justify-center">
@@ -78,7 +79,7 @@ const Page = () => {
       <Category />
       <FooterFlex />
        <Footer />
-     
+      
     </div>
   );
 };

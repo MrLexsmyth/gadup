@@ -52,7 +52,7 @@ export default function Dashboard() {
         <h1 className="text-2xl font-bold text-gray-800 mb-2">
           Welcome, {user.name}
         </h1>
-        <p className="text-gray-600 mb-6">You are logged in as an Admin 🎉</p>
+        <p className="text-gray-600 mb-6">You are logged in as an Admin </p>
 
         <button
           onClick={async () => {

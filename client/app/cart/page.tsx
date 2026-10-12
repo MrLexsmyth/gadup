@@ -1,93 +1,138 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
-
-interface CartProduct {
-  _id: string;
-  name: string;
-  price: number;
-  image?: { url: string };
-  quantity: number;
-}
+import {
+  readCart,
+  subscribeToCart,
+  updateCartQuantity,
+  removeCartProduct,
+  type CartProduct,
+} from "@/utils/cart";
 
 export default function CartPage() {
   const [cart, setCart] = useState<CartProduct[]>([]);
-  const router = useRouter();
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
-      setCart(storedCart);
-    }
+    // Load the existing cart and subscribe to assistant/cart updates.
+    setCart(readCart());
+    setIsLoaded(true);
+
+    return subscribeToCart(setCart);
   }, []);
 
-  // Update quantity
-  const updateQuantity = (id: string, qty: number) => {
-    const updatedCart = cart.map((item) =>
-      item._id === id ? { ...item, quantity: qty } : item
-    );
-    setCart(updatedCart);
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
+  // Update quantity and synchronize localStorage.
+  const updateQuantity = (id: string, quantity: number) => {
+    setCart(updateCartQuantity(id, quantity));
   };
 
-  // Remove item
+  // Remove product and synchronize localStorage.
   const removeItem = (id: string) => {
-    const updatedCart = cart.filter((item) => item._id !== id);
-    setCart(updatedCart);
-    localStorage.setItem("cart", JSON.stringify(updatedCart));
+    setCart(removeCartProduct(id));
   };
 
-  // Total price
-  const totalPrice = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  // Calculate total.
+  const totalPrice = cart.reduce(
+    (sum, item) => sum + Number(item.price) * item.quantity,
+    0
+  );
 
-  if (!cart.length) return <p className="p-6 text-center">Your cart is empty.</p>;
+  if (!isLoaded) {
+    return (
+      <div className="mx-auto max-w-5xl p-6 text-center">
+        Loading your cart...
+      </div>
+    );
+  }
+
+  if (cart.length === 0) {
+    return (
+      <div className="mx-auto max-w-5xl p-6 text-center">
+        <h1 className="mb-3 text-2xl font-semibold">Your Cart</h1>
+
+        <p className="mb-5 text-gray-600">
+          Your cart is empty.
+        </p>
+
+        <Link
+          href="/"
+          className="inline-block rounded bg-[#008080] px-6 py-3 text-white transition-colors hover:bg-teal-700"
+        >
+          Continue Shopping
+        </Link>
+      </div>
+    );
+  }
 
   return (
-    <div className="max-w-5xl mx-auto p-6">
-      <h1 className="text-2xl font-semibold mb-6">Your Cart</h1>
+    <div className="mx-auto max-w-5xl p-6">
+      <h1 className="mb-6 text-2xl font-semibold">Your Cart</h1>
 
       <div className="flex flex-col gap-6">
         {cart.map((item) => (
           <div
             key={item._id}
-            className="flex items-center gap-4 border rounded p-4 shadow-sm"
+            className="flex items-center gap-4 rounded border p-4 shadow-sm"
           >
-            <div className="relative w-24 h-24 flex-shrink-0">
+            <div className="relative h-24 w-24 shrink-0">
               <Image
                 src={item.image?.url || "/placeholder.jpg"}
                 alt={item.name}
                 fill
-                className="object-cover rounded"
+                sizes="96px"
+                className="rounded object-cover"
               />
             </div>
 
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <h3 className="font-semibold">{item.name}</h3>
-              <p className="text-red-600 font-semibold">
-                ₦{Number(item.price).toLocaleString()}
+
+              <p className="font-semibold text-red-600">
+                ₦{Number(item.price).toLocaleString("en-NG")}
               </p>
 
-              <div className="flex items-center gap-2 mt-2">
+              <p className="mt-1 text-sm text-gray-600">
+                Subtotal: ₦
+                {(Number(item.price) * item.quantity).toLocaleString("en-NG")}
+              </p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 <button
-                  className="px-2 py-1 bg-gray-200 rounded"
+                  type="button"
+                  aria-label={`Decrease quantity of ${item.name}`}
+                  disabled={item.quantity <= 1}
+                  className="rounded bg-gray-200 px-3 py-1 transition hover:bg-gray-300 disabled:cursor-not-allowed disabled:opacity-50"
                   onClick={() =>
-                    updateQuantity(item._id, Math.max(1, item.quantity - 1))
+                    updateQuantity(item._id, item.quantity - 1)
                   }
                 >
                   -
                 </button>
-                <span>{item.quantity}</span>
+
+                <span
+                  className="min-w-6 text-center"
+                  aria-label="Quantity"
+                >
+                  {item.quantity}
+                </span>
+
                 <button
-                  className="px-2 py-1 bg-gray-200 rounded"
-                  onClick={() => updateQuantity(item._id, item.quantity + 1)}
+                  type="button"
+                  aria-label={`Increase quantity of ${item.name}`}
+                  className="rounded bg-gray-200 px-3 py-1 transition hover:bg-gray-300"
+                  onClick={() =>
+                    updateQuantity(item._id, item.quantity + 1)
+                  }
                 >
                   +
                 </button>
+
                 <button
-                  className="ml-4 px-2 py-1 bg-red-600 text-white rounded"
+                  type="button"
+                  className="ml-2 rounded bg-red-600 px-3 py-1 text-white transition hover:bg-red-700"
                   onClick={() => removeItem(item._id)}
                 >
                   Remove
@@ -98,16 +143,17 @@ export default function CartPage() {
         ))}
       </div>
 
-      <div className="mt-6 flex justify-between items-center">
-        <p className="text-xl font-semibold">Total: ₦{totalPrice.toLocaleString()}</p>
-         <Link href="/checkout" passHref>
-  <button
-    className="w-full bg-[#008080] cursor-pointer text-white mb-4 py-2 rounded transition-colors hover:bg-teal-700"
-  >
-    Proceed to Checkout
-  </button>
-</Link>
-        
+      <div className="mt-6 flex flex-col gap-4 rounded-lg border p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xl font-semibold">
+          Total: ₦{totalPrice.toLocaleString("en-NG")}
+        </p>
+
+        <Link
+          href="/checkout"
+          className="inline-block rounded bg-[#008080] px-6 py-3 text-center text-white transition-colors hover:bg-teal-700"
+        >
+          Proceed to Checkout
+        </Link>
       </div>
     </div>
   );
