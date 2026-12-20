@@ -63,7 +63,7 @@ const handleLogout = async () => {
               <LogIn className="w-5 h-5" /> Sign In
             </button>
           </Link>
-            <div className="w-full h-[1px] bg-gray-300"></div>
+            <div className="w-full h-1px bg-gray-300"></div>
           <Link href="/auth/signup">
             <button className="w-full cursor-pointer flex items-center gap-2 py-2 px-3 text-sm text-gray-700 font-medium rounded-lg"
             style={{ fontFamily: "Playfair Display, serif" }}>

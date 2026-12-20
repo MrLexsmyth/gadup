@@ -313,14 +313,14 @@ export default function VoiceShoppingAssistant() {
   };
 
   return (
-    <>
+    < >
       {/* Floating launcher */}
       <button
         type="button"
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? "Close shopping assistant" : "Open shopping assistant"}
         aria-expanded={isOpen}
-        className="fixed bottom-5 right-5 z-[100] flex h-16 w-16 items-center justify-center rounded-full bg-[#00817c] text-2xl text-white shadow-xl transition hover:scale-105 hover:bg-teal-700"
+        className="fixed bottom-5 right-5 z-100 flex h-16 w-16 items-center justify-center rounded-full bg-[#00817c] text-2xl text-white shadow-xl transition hover:scale-105 hover:bg-teal-700"
       >
         {isOpen ? "×" : "🎙️"}
         {cartCount > 0 && (
@@ -334,10 +334,11 @@ export default function VoiceShoppingAssistant() {
       {isOpen && (
         <section
           aria-label="Voice shopping assistant"
-          className="fixed bottom-24 right-3 z-[100] flex h-[min(680px,calc(100dvh-130px))] w-[min(410px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
+          className="fixed bottom-24 right-3 z-100 flex h-[min(680px,calc(100dvh-130px))] w-[min(410px,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl"
         >
           <header className="flex items-center justify-between bg-[#00817c] px-4 py-4 text-white">
-            <div>
+            <div
+            style={{ fontFamily: "Playfair Display, serif" }}>
               <h2 className="font-semibold">Shopping Assistant</h2>
               <p className="text-xs text-white/85">
                 Find products by voice or text
@@ -360,6 +361,7 @@ export default function VoiceShoppingAssistant() {
           >
             {messages.map((message) => (
               <div
+              style={{ fontFamily: "Playfair Display, serif" }}
                 key={message.id}
                 className={`flex ${
                   message.role === "user" ? "justify-end" : "justify-start"
@@ -470,7 +472,8 @@ export default function VoiceShoppingAssistant() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="border-t bg-white p-3">
+          <form onSubmit={handleSubmit} className="border-t bg-white p-3"
+          style={{ fontFamily: "Playfair Display, serif" }}>
             <div className="flex items-end gap-2">
               <textarea
                 value={input}
@@ -519,7 +522,8 @@ export default function VoiceShoppingAssistant() {
               </div>
             </div>
 
-            <div className="mt-2 flex items-center justify-between text-xs text-gray-500">
+            <div className="mt-2 flex items-center justify-between text-xs text-gray-500"
+            style={{ fontFamily: "Playfair Display, serif" }}>
               <span>{cartCount} item{cartCount === 1 ? "" : "s"} in cart</span>
               <a href="/cart" className="font-medium text-[#00817c] underline">
                 View cart
